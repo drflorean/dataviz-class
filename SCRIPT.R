@@ -92,4 +92,14 @@ ggplot(
   labs(x = "Year", y = "Average weekly work hours",
        title = "Working less all across the board")
 
+### plotting Germany among different countries
+ggplot() +
+  geom_line(data = gapminder %>% filter(country == "deu"), 
+            aes(x = time, y = gini), 
+            color = "gold",
+            size = 2) +
+  geom_line(data = gapminder %>% filter(world_4region == "europe") %>% filter(country != "deu"),
+            aes(x = time, y = gini, group = country),
+            color = "grey80")+
+  xlim(1950,2020)
 
