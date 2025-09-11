@@ -12,22 +12,6 @@ names(gapminder)
 str(gapminder)
 
 ### scatterplot
-
-gapminder_23 <- gapminder %>% filter(time == 2023)
-
-scatter <- ggplot(data = gapminder_23, aes(x = gini, y = hapiscore_whr)) +
-  geom_point()
-scatter
-
-ggplot(data = gapminder_23, aes(x = gini, y = hapiscore_whr)) +
-  geom_point(aes(color = world_4region, size=gdp_pcap, alpha = 0.7)) +
-  labs(x = "Gini-Koeffizient", y ="Happiness score (WHR)")
-
-ggplot(data = gapminder_23, aes(x = gini, y = hapiscore_whr)) +
-  geom_point(aes(color = world_4region, size=gdp_pcap, alpha = 0.7)) +
-  geom_smooth(aes(color = world_4region)) +
-  labs(x = "Gini-Koeffizient", y ="Happiness score (WHR)")
-
 ##### step by step exercise
 
 gapminder_19 <- gapminder %>% 
@@ -46,10 +30,35 @@ ggplot(
 ## to see data we need to add a visualization (geom) layer
 ggplot(
   data = gapminder_19,
-  aes(x = working_hours_week, y = hapiscore_whr),
+  aes(x = working_hours_week, y = hapiscore_whr) ### added x y variables
 ) +
   geom_point() +
   labs(x = "Weekly work hours", y = "happiness score")
 
+### adding color for regions
+ggplot(
+  data = gapminder_19,
+  aes(x = working_hours_week, y = hapiscore_whr, 
+      color= world_4region), ### highlighting different world regions
+) +
+  geom_point() +
+  labs(x = "Weekly work hours", y = "happiness score")
 
+### 
+ggplot(
+  data = gapminder_19,
+  aes(x = working_hours_week, y = hapiscore_whr) ### highlighting different world regions
+) +
+  geom_point( 
+    size = 3, ## making them a lil larger
+    alpha = .8, ## avoid overlapping blobs
+    aes(color = world_4region) ### this aes is applied only to this layer
+  ) +
+  geom_smooth(color = "grey40") + ### geom_smooth takes the main aes argument unless otherwise specified
+  labs(x = "Weekly work hours", y = "happiness score",
+       color = "Region", title = "Work makes happy?")
+  
 
+### we can GLOBAL aes set in ggplot(), LOCAL aes for each geom_() layer and
+### not aes but characteristics set in each layer as well
+### the AES sets the mapping of some aesthetic characteristics with data
