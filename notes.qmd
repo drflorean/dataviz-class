@@ -6,14 +6,20 @@ editor: visual
 
 ## notes 11.09.2025
 
-GGplot - graphic editor based on the "grammar of graphic" principle - layer based
-highly flexible tool 
+GGplot - graphic editor based on the "grammar of graphic" principle - layer based highly flexible tool
 
+### scatterplot
 
+two numerical variables must check for overplotting -\> transparence (alpha)
+
+```{r}
+scatter <- ggplot(data = gapminder_23, aes(x = gini, y = hapiscore_whr)) +
+  geom_point()
+```
+
+can add regressionnlines and so on
 
 ## Running Code
-
-
 
 ```{r}
 
