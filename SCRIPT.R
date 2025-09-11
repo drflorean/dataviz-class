@@ -62,3 +62,34 @@ ggplot(
 ### we can GLOBAL aes set in ggplot(), LOCAL aes for each geom_() layer and
 ### not aes but characteristics set in each layer as well
 ### the AES sets the mapping of some aesthetic characteristics with data
+
+#### exercise 2
+#### line plot - time-varying
+
+gapminder_w <- gapminder %>% filter(west_and_rest == "west")
+
+ggplot(
+  data = gapminder_w,
+  aes(x = time, y = working_hours_week)
+) +
+  geom_line(aes(color=country)) +
+  xlim(1976, 2020)
+
+names(gapminder_w)
+unique(gapminder_w$unhcr_region)
+
+co <- c("deu", "esp", "ita", "gbr", "usa")
+gap_small <- gapminder_w %>% filter(country %in% co)
+
+## line plot
+### small selection of countries
+ggplot(
+  data = gapminder %>% filter(country %in% co), ### it's possible to filter directlz here
+  aes(x = time, y = working_hours_week)
+) +
+  geom_line(aes(color=country)) + ## group works as well instead of color
+  xlim(1976, 2020) +
+  labs(x = "Year", y = "Average weekly work hours",
+       title = "Working less all across the board")
+
+
