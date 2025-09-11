@@ -19,6 +19,9 @@ scatter <- ggplot(data = gapminder_23, aes(x = gini, y = hapiscore_whr)) +
 
 can add regressionnlines and so on
 
+GGplot structure: data + aesthetic mapping (aes) + layers
+aes: 
+
 ## Running Code
 
 ```{r}
