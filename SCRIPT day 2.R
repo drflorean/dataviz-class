@@ -16,3 +16,32 @@ if (any(installed_libs==FALSE)) {
 lapply(libraries, library, character.only=T)
 
 
+### dataset load
+getwd() ## check that the project folder is the working directory
+gapminder <- readRDS("data/gapminder_dat.rds") ## load the data after download
+
+gapminder_eu <- gapminder %>% 
+  filter(world_4region == "europe") %>% 
+  filter(time > 1900) %>%
+  filter(time<2024)
+
+gapminder_hap <- gapminder %>%
+  filter(time==2020)
+
+### initial test scatterplot
+ggplot(data=gapminder_hap, 
+       aes(x=gini, y=hapiscore_whr)
+       ) +
+  geom_point(
+    alpha = .75,
+    aes(
+      color= world_4region,
+      size= pop),
+  ) +
+  geom_smooth(color="green") +
+  labs(
+    x= "Gini coefficient",
+    y= "Happiness score",
+    title= "Happy, all other things equal"
+  ) +
+  theme_bw()
