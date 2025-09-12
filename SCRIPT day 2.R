@@ -34,14 +34,13 @@ ggplot(data=gapminder_hap,
        ) +
   geom_point(
     alpha = .75,
-    aes(
-      color= world_4region,
-      size= pop),
+    aes(color= world_4region, size= pop),
   ) +
-  geom_smooth(color="green") +
+  geom_smooth() +
   labs(
-    x= "Gini coefficient",
-    y= "Happiness score",
-    title= "Happy, all other things equal"
+    x= "Gini coefficient", y= "Happiness score",
+    title= "Happy, all other things equal",
+    color = "World region", size = "Population"
   ) +
-  theme_bw()
+  theme_bw() + 
+  scale_color_brewer(palette = "PuOr")
