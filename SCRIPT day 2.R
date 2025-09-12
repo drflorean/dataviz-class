@@ -29,6 +29,7 @@ gapminder_hap <- gapminder %>%
   filter(time==2020)
 
 ### initial test scatterplot
+
 ggplot(data=gapminder_hap, 
        aes(x=gini, y=hapiscore_whr)
        ) +
@@ -36,11 +37,20 @@ ggplot(data=gapminder_hap,
     alpha = .75,
     aes(color= world_4region, size= pop),
   ) +
-  geom_smooth() +
+  geom_smooth(
+    color="grey70"
+  ) +
   labs(
     x= "Gini coefficient", y= "Happiness score",
     title= "Happy, all other things equal",
     color = "World region", size = "Population"
   ) +
   theme_bw() + 
-  scale_color_brewer(palette = "PuOr")
+  scale_color_brewer(palette = "PuOr") +
+  geom_text_repel(
+    data=gapminder_hap %>% filter(world_4region == "asia"), 
+    aes(label=country)
+    )
+
+
+                  
